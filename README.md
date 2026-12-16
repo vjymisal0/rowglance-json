@@ -2,6 +2,11 @@
 
 Compare two JSON snapshots by ID. Ignore timestamps, match reordered records and see exactly which fields changed. Includes a CLI, a JavaScript API, TypeScript declarations and a searchable offline HTML report. Zero runtime dependencies.
 
+[![npm version](https://img.shields.io/npm/v/rowglance-json.svg)](https://www.npmjs.com/package/rowglance-json)
+[![npm downloads](https://img.shields.io/npm/dm/rowglance-json.svg)](https://www.npmjs.com/package/rowglance-json)
+[![CI](https://github.com/vjymisal0/rowglance-json/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/rowglance-json/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 [Source on GitHub](https://github.com/vjymisal0/rowglance-json) · [npm package](https://www.npmjs.com/package/rowglance-json) · [Report an issue](https://github.com/vjymisal0/rowglance-json/issues)
 
 ## Try the demo
@@ -82,4 +87,10 @@ Comparison runs locally. The HTML report contains the file names, key values for
 
 Run `npm test` in a source checkout. Use `npm run demo` to try the CLI locally or `npm pack` to build the package archive. For CSV and TSV snapshots, see [Rowglance](https://www.npmjs.com/package/rowglance).
 
-MIT license.
+## License
+
+MIT
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0) or [buy me a coffee](https://buymeacoffee.com/vjymisal0).
