@@ -2,7 +2,11 @@
   "name": "rowglance-json",
   "version": "0.1.0",
   "description": "Diff JSON records by ID, ignore noisy fields and see real changes in shuffled API responses. CLI, CI checks and offline HTML reports.",
-  "author": "vjymisal0 (https://github.com/vjymisal0)",
+  "author": {
+    "name": "Vijay Misal",
+    "email": "misalvijay153@gmail.com",
+    "url": "https://github.com/vjymisal0"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/vjymisal0/rowglance-json.git"
@@ -12,13 +16,17 @@
     "url": "https://github.com/vjymisal0/rowglance-json/issues"
   },
   "license": "MIT",
+  "funding": [
+    "https://github.com/sponsors/vjymisal0",
+    "https://buymeacoffee.com/vjymisal0"
+  ],
   "keywords": ["json", "json-diff", "api-testing", "compare", "cli", "snapshot-testing", "ci", "diff", "rowglance"],
   "type": "commonjs",
   "main": "index.js",
   "types": "index.d.ts",
   "bin": { "rowglance-json": "bin/cli.js" },
   "engines": { "node": ">=20" },
-  "files": ["index.js", "index.d.ts", "bin/cli.js", "bin/report.js", "bin/demo.js"],
+  "files": ["index.js", "index.d.ts", "bin/cli.js", "bin/report.js", "bin/demo.js", "CHANGELOG.md"],
   "scripts": {
     "test": "node --test",
     "demo": "node bin/cli.js --demo"
