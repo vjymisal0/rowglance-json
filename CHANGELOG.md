@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Add the npm `funding` field (GitHub Sponsors and Buy Me a Coffee).
 - Set the npm `author` field to Vijay Misal (https://github.com/vjymisal0).
