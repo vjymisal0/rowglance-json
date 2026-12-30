@@ -29,7 +29,13 @@ Exit 0 for success, 1 for differences with --check, 2 for errors.`;
 
 function read(file) {
   const bytes = readFileSync(file === '-' ? 0 : file);
-  const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  let text;
+  try {
+    text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch (e) {
+    if (e.code !== 'ERR_ENCODING_INVALID_ENCODED_DATA') throw e;
+    throw Error(`${JSON.stringify(file)} is not valid UTF-8 text.`);
+  }
   try {
     return JSON.parse(text);
   } catch (e) {

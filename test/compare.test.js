@@ -1,6 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const vm = require('node:vm');
 const { compareJson } = require('..');
 const { demo } = require('../bin/demo.js');
 
@@ -89,4 +90,18 @@ test('rejects ambiguous options and invalid inputs', () => {
   const doc = { id: 1 };
   doc.loop = doc;
   assert.throws(() => compareJson([doc], []), /acyclic/);
+});
+
+test('accepts plain records from another JavaScript context, as fetch returns them inside Jest', () => {
+  const foreign = text => vm.runInNewContext('JSON.parse(text)', { text });
+  const r = compareJson(foreign('[{"id":1,"a":{"b":[1]}}]'), [{ id: 1, a: { b: [2] } }]);
+  assert.deepEqual(r.changed[0].changes, [{ path: 'a.b.0', before: 1, after: 2 }]);
+  class Price { amount = 1; }
+  for (const a of [new Date(0), new Map(), new Price(), vm.runInNewContext('new Date(0)')]) {
+    assert.throws(() => compareJson([{ id: 1, a }], []), /Expected plain JSON records/);
+  }
+});
+
+test('null options mean the defaults', () => {
+  assert.deepEqual(compareJson([{ id: 1 }], [], null), compareJson([{ id: 1 }], []));
 });

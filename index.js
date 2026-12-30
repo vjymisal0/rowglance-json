@@ -43,6 +43,12 @@ function ignoreTree(paths, keys) {
   return root;
 }
 
+// Objects made in another context, such as fetch results inside Jest, have their own Object.prototype.
+function isPlain(value) {
+  const proto = Object.getPrototypeOf(value);
+  return proto === null || Object.getPrototypeOf(proto) === null;
+}
+
 // Project both sides before comparing. A value hidden by --ignore should never
 // reappear inside a whole object when its parent is added or changes type.
 function clean(value, masks, depth = 0) {
@@ -61,7 +67,7 @@ function clean(value, masks, depth = 0) {
       return clean(child, mask, depth + 1);
     });
   }
-  if (typeof value !== 'object' || ![Object.prototype, null].includes(Object.getPrototypeOf(value))) {
+  if (typeof value !== 'object' || !isPlain(value)) {
     throw new TypeError('Expected plain JSON records.');
   }
   const out = Object.create(null);
@@ -112,7 +118,8 @@ function diff(a, b, path, changes) {
   changes.push(change);
 }
 
-function compareJson(before, after, { rows, key = 'id', ignore = [] } = {}) {
+function compareJson(before, after, options) {
+  const { rows, key = 'id', ignore = [] } = options ?? {};
   const names = list(key);
   const keys = names.map(parsePath);
   if (!keys.length || new Set(keys.map(k => JSON.stringify(k))).size !== keys.length) {

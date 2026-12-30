@@ -65,3 +65,9 @@ test('HTML encodes user content and excludes ignored fields and unchanged values
   assert.equal(data.result.changed[0].changes[0].before, text);
   assert.ok(!data.fullDemo);
 });
+
+test('names the file that is not UTF-8', () => {
+  const r = cli(['-', before], Buffer.from('\ufeff[{"id":1}]', 'utf16le'));
+  assert.equal(r.status, 2);
+  assert.equal(r.stderr.trim(), 'rowglance-json: "-" is not valid UTF-8 text.');
+});

@@ -7,7 +7,7 @@ Compare two JSON snapshots by ID. Ignore timestamps, match reordered records and
 [![CI](https://github.com/vjymisal0/rowglance-json/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/rowglance-json/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Source on GitHub](https://github.com/vjymisal0/rowglance-json) · [npm package](https://www.npmjs.com/package/rowglance-json) · [Report an issue](https://github.com/vjymisal0/rowglance-json/issues)
+[Website and live demo](https://rowglance-json.vijaymisal.tech) · [Source on GitHub](https://github.com/vjymisal0/rowglance-json) · [npm package](https://www.npmjs.com/package/rowglance-json) · [Report an issue](https://github.com/vjymisal0/rowglance-json/issues)
 
 ## Try the demo
 

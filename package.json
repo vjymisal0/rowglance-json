@@ -1,6 +1,6 @@
 {
   "name": "rowglance-json",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Diff JSON records by ID, ignore noisy fields and see real changes in shuffled API responses. CLI, CI checks and offline HTML reports.",
   "author": {
     "name": "Vijay Misal",
@@ -11,7 +11,7 @@
     "type": "git",
     "url": "git+https://github.com/vjymisal0/rowglance-json.git"
   },
-  "homepage": "https://github.com/vjymisal0/rowglance-json#readme",
+  "homepage": "https://rowglance-json.vijaymisal.tech",
   "bugs": {
     "url": "https://github.com/vjymisal0/rowglance-json/issues"
   },
